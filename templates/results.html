@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results for "{{ q }}"</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+<div class="results-page">
+<a class="back-link" href="/">← New search</a>
+
+<h1 class="page-title">
+  Results for <span class="query">“{{ q }}”</span>
+</h1>
+
+{% if results %}
+  <div class="table-wrapper">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Item</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          {% if loop.first or results[loop.index0 - 1].date != r.date %}
+            <tr class="date-separator">
+              <td colspan="3">{{ r.date }}</td>
+            </tr>
+          {% endif %}
+          <tr>
+            <td class="date">{{ r.date }}</td>
+            <td class="location">{{ r.location }}</td>
+            <td class="item">{{ r.item_name }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+{% else %}
+  <p class="empty">No results found.</p>
+{% endif %}
+</div>
+</body>
+</html>

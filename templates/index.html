@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Daily Menu Finder</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="home-page">
+    <main class="container">
+      <header class="header">
+        <h1>Daily Menu Finder</h1>
+        <p class="subtitle">Search UW Food Services menus by item, date, and location.</p>
+      </header>
+
+      <form class="search-card" action="/search" method="get">
+        <div class="fields">
+          <label class="field">
+            <span>Food</span>
+            <input name="q" placeholder="e.g., shrimp, tofu, pasta" required />
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Start date</span>
+              <input type="date" name="start" />
+            </label>
+
+            <label class="field">
+              <span>End date</span>
+              <input type="date" name="end" />
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Search</button>
+          <a class="link" href="/">Reset</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  </body>
+</html>
